@@ -1,4 +1,6 @@
 ﻿<footer class="site-footer" id="contact">
+    <?php $spiderClass = 'spider--tr spider-footer'; $spiderVariant = 'spider--sm'; include __DIR__ . '/spider.php'; ?>
+    <div class="footer-watermark" aria-hidden="true">Zainn</div>
     <div class="container footer-inner grid gap-10 md:grid-cols-2 lg:grid-cols-[1fr_auto_auto]">
         <div class="footer-brand md:col-span-2 lg:col-span-1">
             <a class="brand" href="#home" aria-label="Kembali ke beranda">
@@ -16,6 +18,7 @@
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#music">Musik</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </div>

@@ -1,6 +1,8 @@
 ﻿<section class="section" id="about" aria-label="Tentang saya">
+    <?php $spiderClass = 'spider--tr'; $spiderVariant = 'spider--sm'; include __DIR__ . '/spider.php'; ?>
     <div class="container">
         <div class="section-header reveal">
+            <span class="section-watermark" aria-hidden="true">About</span>
             <p class="eyebrow">About</p>
             <h2 class="section-title">Mengenal saya lebih dekat</h2>
             <p class="section-description">

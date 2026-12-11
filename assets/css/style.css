@@ -1337,6 +1337,565 @@ body.intro-play .id-swing {
     }
 }
 
+/* ==========================================
+   ELEGANT DARK-RED REDESIGN
+   Referensi: hitam pekat, merah metalik,
+   tipografi raksasa berhias garis tipis, label
+   merah kecil, panel bersudut tajam, tekstur grain.
+
+   PENTING: lapisan tema ini sengaja TIDAK menyentuh
+   animasi loading pembuka maupun kartu identitas
+   di hero — kedua bagian itu tetap persis seperti
+   semula (markup, animasi, dan JS tidak diubah).
+   ========================================== */
+:root {
+    --blood-deep: #450A0A;
+    --blood: #991B1B;
+    --metal-hi: #FFFFFF;
+    --metal-mid: #A1A1AA;
+    --metal-lo: #71717A;
+    --radius: 6px;
+    --radius-sm: 4px;
+}
+
+body {
+    background-color: #050505;
+    background-image:
+        radial-gradient(ellipse 55% 34% at 50% -6%, rgba(220, 38, 38, 0.10), transparent 65%),
+        radial-gradient(ellipse 40% 30% at 100% 108%, rgba(127, 29, 29, 0.08), transparent 65%);
+}
+
+::selection { background: #991B1B; }
+::-webkit-scrollbar-thumb { background: #3F1414; border-color: #050505; }
+::-webkit-scrollbar-thumb:hover { background: #7F1D1D; }
+
+/* Label kecil ala tag "DESIGN BY" pada referensi */
+.eyebrow {
+    background: linear-gradient(90deg, var(--blood-deep), var(--blood) 55%, var(--accent));
+    color: #FFFFFF;
+    padding: 7px 14px 6px 12px;
+    font-size: 0.68rem;
+    letter-spacing: 0.26em;
+    border-radius: 2px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    box-shadow: 0 8px 20px rgba(220, 38, 38, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    margin-bottom: 18px;
+}
+.eyebrow::before { display: none; }
+.hero-eyebrow { margin-bottom: 0; }
+
+/* Judul section: metalik perak ala huruf chrome referensi */
+.section-header { position: relative; }
+.section-header > *:not(.section-watermark) { position: relative; z-index: 1; }
+.section-watermark {
+    position: absolute;
+    top: -0.32em;
+    right: 0;
+    z-index: 0;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(3rem, 7vw, 5.4rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(220, 38, 38, 0.22);
+    pointer-events: none;
+    user-select: none;
+}
+.section-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #EDEDEF;
+    background: linear-gradient(180deg, #FFFFFF 0%, #D4D4D8 38%, #8E8E96 56%, #E7E7EA 79%, #71717A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.section-description { max-width: 560px; }
+
+/* Panel kaca: lebih pekat, tajam, dan berbingkai merah tipis */
+.glass-panel {
+    background: linear-gradient(180deg, rgba(23, 23, 26, 0.94), rgba(8, 8, 9, 0.97));
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Tombol: persegi tajam, uppercase, kilau metalik saat hover */
+.btn {
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.78rem;
+    font-weight: 700;
+    overflow: hidden;
+}
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 0;
+    width: 45%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    transform: translateX(-180%) skewX(-18deg);
+    transition: transform 0.6s ease;
+    pointer-events: none;
+}
+.btn:hover::after { transform: translateX(280%) skewX(-18deg); }
+.btn-primary {
+    background: linear-gradient(135deg, var(--blood-deep) 0%, var(--blood) 38%, var(--accent) 70%, #7F1D1D 100%);
+    box-shadow: 0 12px 28px rgba(220, 38, 38, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+}
+.btn-primary:hover {
+    background: linear-gradient(135deg, #580D0D 0%, #B91C1C 40%, #EF2626 72%, #991B1B 100%);
+    box-shadow: 0 16px 34px rgba(220, 38, 38, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+}
+.btn-outline {
+    background: rgba(255, 255, 255, 0.02);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+.btn-outline:hover {
+    border-color: rgba(220, 38, 38, 0.65);
+    background: rgba(220, 38, 38, 0.12);
+    color: #FCA5A5;
+    box-shadow: 0 12px 26px rgba(220, 38, 38, 0.18);
+}
+
+/* Navbar: bar hitam tajam dengan garis merah di tepi bawah */
+.navbar {
+    border-radius: 6px;
+    background: linear-gradient(180deg, rgba(13, 13, 14, 0.90), rgba(5, 5, 6, 0.94));
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 -2px 0 rgba(220, 38, 38, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.site-header.scrolled .navbar {
+    background: rgba(3, 3, 4, 0.97);
+    border-color: rgba(220, 38, 38, 0.30);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55), 0 0 26px rgba(220, 38, 38, 0.10), inset 0 -2px 0 rgba(220, 38, 38, 0.95);
+}
+.brand-name {
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 800;
+    font-size: 0.98rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+.nav-link {
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border-radius: 3px;
+    padding: 9px 12px;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 12px; right: 12px; bottom: 4px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blood-deep), #EF4444, var(--blood-deep));
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--transition);
+}
+.nav-link:hover::after { transform: scaleX(0.45); }
+.nav-link.active { color: #FFFFFF; background: rgba(220, 38, 38, 0.16); }
+.nav-link.active::after { transform: scaleX(1); }
+.nav-toggle { border-radius: 4px; }
+.nav-cta { border-radius: 4px; }
+
+/* Hero: panggung hitam-merah dengan watermark raksasa */
+.hero {
+    background:
+        radial-gradient(ellipse 52% 40% at 78% 6%, rgba(220, 38, 38, 0.15), transparent 65%),
+        radial-gradient(ellipse 44% 36% at 6% 92%, rgba(127, 29, 29, 0.18), transparent 65%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 4px),
+        linear-gradient(180deg, #0A0A0B 0%, #050505 55%, #030303 100%);
+    border-bottom: 1px solid rgba(220, 38, 38, 0.18);
+}
+.hero-watermark {
+    position: absolute;
+    left: 0; right: 0;
+    top: 56%;
+    transform: translateY(-50%);
+    z-index: 0;
+    text-align: center;
+    pointer-events: none;
+    user-select: none;
+    overflow: hidden;
+}
+.hero-watermark span {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(5rem, 15vw, 13.5rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(220, 38, 38, 0.26);
+}
+.hero-side-label {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    writing-mode: vertical-rl;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: rgba(248, 113, 113, 0.55);
+    pointer-events: none;
+    user-select: none;
+}
+.panel-topbar {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 1px 0 rgba(220, 38, 38, 0.14);
+}
+.hero-greeting {
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #A1A1AA;
+}
+.hero-title {
+    font-size: clamp(2.5rem, 5.2vw, 4.15rem);
+    line-height: 1.02;
+    letter-spacing: 0.01em;
+    margin-bottom: 20px;
+}
+.hero-name {
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    background: linear-gradient(180deg, #FFFFFF 0%, #C9C9CF 42%, #76767F 58%, #EDEDF0 80%, #8B8B93 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.hero-name-accent {
+    font-size: 0.94em;
+    margin-top: 2px;
+    background: linear-gradient(180deg, #FCA5A5 0%, #EF4444 42%, #991B1B 72%, #F87171 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.role-line { width: 46px; height: 2px; background: linear-gradient(90deg, var(--blood-deep), var(--accent)); }
+.typing-wrap { color: #F87171; }
+.hero-divider { background: linear-gradient(90deg, rgba(220, 38, 38, 0.35), rgba(255, 255, 255, 0.08), transparent); }
+.social-link { border-radius: 4px; }
+
+/* Section About & Projects berselang-seling sangat gelap */
+#about {
+    background:
+        radial-gradient(ellipse 55% 40% at 88% 0%, rgba(220, 38, 38, 0.07), transparent 65%),
+        linear-gradient(180deg, #070708, #050505);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+#projects {
+    background:
+        radial-gradient(ellipse 50% 40% at 8% 0%, rgba(220, 38, 38, 0.06), transparent 65%),
+        linear-gradient(180deg, #040404, #030303);
+    border-top: 1px solid rgba(220, 38, 38, 0.14);
+}
+
+/* Tipografi kartu */
+.card-title, .stat-title, .skill-name, .project-title, .about-skills-title {
+    font-family: 'Cinzel', Georgia, serif;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+.card-title { font-size: 1.05rem; }
+.stat-title { font-size: 0.98rem; }
+.skill-name { font-size: 1.02rem; }
+.project-title { font-size: 1rem; line-height: 1.45; }
+.about-skills-title { font-size: 1.3rem; font-weight: 800; }
+.about-skills { border-top: 1px solid rgba(220, 38, 38, 0.16); }
+.highlight-label { color: #F87171; letter-spacing: 0.16em; }
+
+/* Ikon & kartu: bingkai merah metalik, sudut tajam */
+.stat-icon, .skill-icon, .project-thumb-icon {
+    border-radius: 4px;
+    background: linear-gradient(160deg, rgba(220, 38, 38, 0.20), rgba(220, 38, 38, 0.04));
+    border: 1px solid rgba(220, 38, 38, 0.32);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 18px rgba(220, 38, 38, 0.10);
+}
+.skill-card::before {
+    height: 3px;
+    background: linear-gradient(90deg, var(--blood-deep), var(--accent), var(--blood-deep));
+}
+.stat-card:hover, .skill-card:hover, .project-card:hover {
+    border-color: rgba(220, 38, 38, 0.45);
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.52), 0 0 28px rgba(220, 38, 38, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.tag {
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.62rem;
+    padding: 6px 10px;
+    color: #FCA5A5;
+    background: linear-gradient(90deg, rgba(127, 29, 29, 0.38), rgba(220, 38, 38, 0.10));
+    border: 1px solid rgba(220, 38, 38, 0.36);
+}
+.project-thumb-placeholder {
+    background:
+        radial-gradient(ellipse 62% 56% at 50% 36%, rgba(220, 38, 38, 0.14), transparent 65%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.022) 0 2px, transparent 2px 14px),
+        linear-gradient(180deg, #111113, #060607);
+}
+.project-thumb-placeholder.alt {
+    background:
+        radial-gradient(ellipse 62% 56% at 50% 36%, rgba(220, 38, 38, 0.10), transparent 65%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 14px),
+        linear-gradient(180deg, #0C0C0E, #050506);
+}
+.project-thumb-placeholder::before { border-color: rgba(255, 255, 255, 0.10); border-radius: 4px; }
+.project-thumb-label {
+    text-transform: uppercase;
+    letter-spacing: 0.20em;
+    font-size: 0.68rem;
+    color: #D4D4D8;
+}
+.project-link { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.78rem; }
+.project-link:hover { color: #FCA5A5; }
+
+/* Footer: watermark nama raksasa di balik konten */
+.site-footer {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 58% 62% at 50% 0%, rgba(220, 38, 38, 0.10), transparent 65%),
+        linear-gradient(180deg, #070708, #030303);
+    border-top: 1px solid rgba(220, 38, 38, 0.24);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.footer-watermark {
+    position: absolute;
+    left: 50%;
+    bottom: -0.24em;
+    transform: translateX(-50%);
+    z-index: 0;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(5rem, 16vw, 13rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(220, 38, 38, 0.17);
+    pointer-events: none;
+    user-select: none;
+}
+.footer-inner, .footer-bottom { position: relative; z-index: 1; }
+.footer-label { color: #F87171; letter-spacing: 0.24em; font-size: 0.7rem; }
+.footer-nav a {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.78rem;
+}
+.footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+
+.back-to-top { border-radius: 4px; }
+.scroll-indicator { letter-spacing: 0.26em; }
+.scroll-mouse { border-radius: 4px; }
+
+.empty-state {
+    border-radius: 6px;
+    border-color: rgba(220, 38, 38, 0.28);
+    background: linear-gradient(180deg, rgba(28, 20, 20, 0.85), rgba(8, 8, 9, 0.95));
+}
+
+/* Responsif khusus lapisan tema */
+@media (max-width: 992px) {
+    .hero-side-label { display: none; }
+    .nav-menu { border-radius: 6px; }
+    .hero-watermark span { font-size: clamp(4rem, 17vw, 8rem); }
+}
+@media (max-width: 680px) {
+    .section-watermark { font-size: 3.1rem; top: -0.18em; }
+    .hero-watermark { top: 34%; }
+    .hero-watermark span { font-size: 19vw; }
+    .footer-watermark { font-size: 24vw; }
+    .hero-title { font-size: clamp(2.1rem, 10vw, 3rem); }
+}
+@media (max-width: 420px) {
+    .section-watermark { font-size: 2.5rem; }
+    .eyebrow { letter-spacing: 0.2em; padding: 6px 11px 5px 10px; }
+}
+
+/* ==========================================
+   SECTION MUSIK (Spotify) + SPIDER KECIL
+   (tetap tidak menyentuh animasi loading
+   maupun ID card di hero)
+   ========================================== */
+#music {
+    background:
+        radial-gradient(ellipse 52% 38% at 92% 4%, rgba(220, 38, 38, 0.08), transparent 65%),
+        radial-gradient(ellipse 44% 36% at 4% 96%, rgba(127, 29, 29, 0.10), transparent 65%),
+        linear-gradient(180deg, #050505, #030303);
+    border-top: 1px solid rgba(220, 38, 38, 0.14);
+}
+.music-card {
+    position: relative;
+    border-radius: var(--radius);
+    padding: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.music-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blood-deep), var(--accent), var(--blood-deep));
+    opacity: 0.85;
+}
+.music-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(220, 38, 38, 0.45);
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.52), 0 0 28px rgba(220, 38, 38, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.music-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.music-index {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 1.9rem;
+    font-weight: 900;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(220, 38, 38, 0.5);
+}
+.music-label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #FCA5A5;
+    border: 1px solid rgba(220, 38, 38, 0.36);
+    background: rgba(220, 38, 38, 0.10);
+    padding: 5px 9px;
+    border-radius: 2px;
+}
+.music-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    color: #FAFAFA;
+}
+.music-artist {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 14px;
+    min-height: 2.7em;
+}
+.spotify-embed {
+    border: 1px solid rgba(220, 38, 38, 0.22);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #000000;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 24px rgba(0, 0, 0, 0.40);
+}
+.spotify-embed iframe {
+    display: block;
+    width: 100%;
+    height: 352px;
+    border: 0;
+}
+.music-open {
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #F87171;
+    transition: color var(--transition), gap var(--transition);
+}
+.music-open:hover { color: #FCA5A5; gap: 11px; }
+
+/* Spider kecil bergelantungan dari benang di sudut section */
+.spider-decor {
+    position: absolute;
+    top: 0;
+    z-index: 4;
+    width: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    user-select: none;
+    transform-origin: 50% 0;
+    animation: spiderSway 7s ease-in-out infinite alternate;
+}
+.spider--tl { left: 24px; }
+.spider--tr { right: 24px; }
+.spider-thread {
+    width: 1px;
+    height: 86px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.06));
+    animation: spiderThread 9s ease-in-out infinite alternate;
+}
+.spider--sm .spider-thread {
+    height: 52px;
+    animation-duration: 7.5s;
+}
+.spider-body {
+    margin-top: -2px;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+}
+@keyframes spiderSway {
+    from { transform: rotate(-2.6deg); }
+    to { transform: rotate(2.6deg); }
+}
+@keyframes spiderThread {
+    from { height: 52px; }
+    to { height: 104px; }
+}
+.spider--sm .spider-thread { animation-name: spiderThreadSm; }
+@keyframes spiderThreadSm {
+    from { height: 32px; }
+    to { height: 62px; }
+}
+
+@media (max-width: 1280px) {
+    .spider-footer { display: none; }
+}
+@media (max-width: 992px) {
+    .spider--tr { display: none; }
+}
+@media (max-width: 680px) {
+    .spider-decor { display: none; }
+    .music-artist { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .spider-decor, .spider-thread { animation: none !important; }
+}
+
 
 
 

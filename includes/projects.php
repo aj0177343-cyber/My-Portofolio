@@ -1,6 +1,7 @@
 ﻿<section class="section" id="projects" aria-label="Proyek">
     <div class="container">
         <div class="section-header reveal">
+            <span class="section-watermark" aria-hidden="true">Projects</span>
             <p class="eyebrow">Projects</p>
             <h2 class="section-title">Project showcase</h2>
             <p class="section-description">

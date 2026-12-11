@@ -1,4 +1,8 @@
 ﻿<section class="hero section" id="home" aria-label="Beranda">
+    <?php $spiderClass = 'spider--tl'; $spiderVariant = ''; include __DIR__ . '/spider.php'; ?>
+    <?php $spiderClass = 'spider--tr'; $spiderVariant = 'spider--sm'; include __DIR__ . '/spider.php'; ?>
+    <div class="hero-watermark" aria-hidden="true"><span>Welcome</span></div>
+    <div class="hero-side-label" aria-hidden="true">Portfolio &bull; <?php echo date('Y'); ?></div>
     <div class="container hero-inner">
         <div class="hero-visual reveal">
             <div class="portrait-shell">

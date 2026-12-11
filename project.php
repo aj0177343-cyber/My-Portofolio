@@ -22,7 +22,7 @@ $pageTitle = $project ? ($project['title'] . ' | Ahmad Umar Al-Jailani') : 'Deta
     <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?></title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -32,6 +32,7 @@ $pageTitle = $project ? ($project['title'] . ' | Ahmad Umar Al-Jailani') : 'Deta
                     colors: { accent: '#DC2626', ink: '#0A0A0B', surface: '#151517' },
                     fontFamily: {
                         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        display: ['Cinzel', 'Georgia', 'serif'],
                         serif: ['"Playfair Display"', 'Georgia', 'serif']
                     }
                 }
